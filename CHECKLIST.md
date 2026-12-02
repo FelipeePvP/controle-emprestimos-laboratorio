@@ -7,8 +7,8 @@
 - [ ] `terraform destroy` foi testado e remove os recursos criados, quando autorizado.
 
 ## Pipeline
-- [ ] Pull request executa `fmt -check`, `validate` e `plan`.
-- [ ] Apply ocorre na `main` após aprovação manual.
+- [x] Pull request executa `fmt -check`, `validate` e `plan`.
+- [x] Apply ocorre na `main` após aprovação manual.
 - [x] State remoto configurado para persistir entre execuções.
 
 ## Aplicação
@@ -19,7 +19,7 @@
 
 ## Segurança e custo
 - [x] Serviços utilizam plano gratuito, sem cartão cadastrado.
-- [ ] Nenhum segredo foi enviado ao histórico do Git. (Pendente de verificação do histórico.)
+- [x] Gitleaks não encontrou segredos no histórico do Git analisado.
 
 ## Documentação e apresentação
 - [x] README explica como reproduzir o projeto.
