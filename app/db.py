@@ -1,17 +1,31 @@
 """Acesso ao PostgreSQL gerenciado na Aiven."""
 
 import os
+from contextlib import contextmanager
+
 import psycopg2
 from psycopg2.extras import RealDictCursor
 
 _schema_ready = False
 
 
+@contextmanager
 def get_connection():
     url = os.environ.get("AIVEN_DB_URL")
     if not url:
         raise RuntimeError("AIVEN_DB_URL não configurada")
-    return psycopg2.connect(url, cursor_factory=RealDictCursor, connect_timeout=10)
+
+    conn = psycopg2.connect(
+        url,
+        cursor_factory=RealDictCursor,
+        connect_timeout=10
+    )
+
+    try:
+        with conn:
+            yield conn
+    finally:
+        conn.close()
 
 
 def ensure_schema():
