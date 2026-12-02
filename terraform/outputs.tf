@@ -24,3 +24,4 @@ output "pg_password" {
 
 # Verificacao do pipeline de Terraform
 # Novo teste de disparo automatico
+# Testa o disparo automatico do Terraform Plan
