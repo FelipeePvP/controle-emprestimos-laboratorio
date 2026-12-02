@@ -9,11 +9,6 @@ variable "aiven_project" {
   type        = string
 }
 
-variable "cloud_name" {
-  description = "Nuvem/região do serviço, no formato do console da Aiven. Vem da variável CLOUD_NAME do GitHub."
-  type        = string
-}
-
 variable "pg_plan" {
   description = "Nome do plano GRATUITO do PostgreSQL, como aparece no console da Aiven. Vem da variável PG_PLAN."
   type        = string
