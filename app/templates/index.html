@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de Empréstimos de Equipamentos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Empréstimos de equipamentos</h1>
+    <p class="sub">Cadastro e acompanhamento de equipamentos emprestados nos laboratórios.</p>
+
+    <form method="post" action="{{ url_for('criar') }}" class="card">
+      <label>Equipamento <input name="equipamento" required maxlength="120" placeholder="Ex.: Notebook Dell"></label>
+      <label>Responsável <input name="responsavel" required maxlength="120" placeholder="Nome de quem retirou"></label>
+      <label>Setor / laboratório <input name="setor" required maxlength="120" placeholder="Ex.: Laboratório de Informática"></label>
+      <label>Data prevista para devolução <input type="date" name="data_devolucao" required></label>
+      <label>Status
+        <select name="status" required>
+          <option>Em andamento</option>
+          <option>Devolvido</option>
+          <option>Atrasado</option>
+        </select>
+      </label>
+      <button type="submit">Cadastrar empréstimo</button>
+    </form>
+
+    {% if emprestimos %}
+    <ul class="lista">
+      {% for e in emprestimos %}
+      <li class="card">
+        <div>
+          <strong>{{ e.equipamento }}</strong>
+          <p>Responsável: {{ e.responsavel }}</p>
+          <p>Setor: {{ e.setor }}</p>
+          <p>Devolução prevista: {{ e.data_devolucao.strftime('%d/%m/%Y') }}</p>
+          <small>Status: {{ e.status }} · Registro #{{ e.id }}</small>
+        </div>
+        <div class="acoes">
+          <a href="{{ url_for('editar', emprestimo_id=e.id) }}">Editar</a>
+          <form method="post" action="{{ url_for('excluir', emprestimo_id=e.id) }}">
+            <button type="submit" class="perigo">Excluir</button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="vazio">Nenhum empréstimo cadastrado. Registre o primeiro acima.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

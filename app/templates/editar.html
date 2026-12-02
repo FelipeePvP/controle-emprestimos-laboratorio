@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar empréstimo #{{ emprestimo.id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Editar empréstimo #{{ emprestimo.id }}</h1>
+    <form method="post" action="{{ url_for('atualizar', emprestimo_id=emprestimo.id) }}" class="card">
+      <label>Equipamento <input name="equipamento" required maxlength="120" value="{{ emprestimo.equipamento }}"></label>
+      <label>Responsável <input name="responsavel" required maxlength="120" value="{{ emprestimo.responsavel }}"></label>
+      <label>Setor / laboratório <input name="setor" required maxlength="120" value="{{ emprestimo.setor }}"></label>
+      <label>Data prevista para devolução <input type="date" name="data_devolucao" required value="{{ emprestimo.data_devolucao.isoformat() }}"></label>
+      <label>Status
+        <select name="status" required>
+          {% for status in ["Em andamento", "Devolvido", "Atrasado"] %}
+          <option value="{{ status }}" {% if emprestimo.status == status %}selected{% endif %}>{{ status }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Salvar alterações</button>
+      <a href="{{ url_for('index') }}">Cancelar</a>
+    </form>
+  </main>
+</body>
+</html>
