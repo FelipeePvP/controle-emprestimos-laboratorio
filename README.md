@@ -37,7 +37,7 @@ Cada empréstimo contém cinco campos próprios do tema:
 2. Crie um projeto na Aiven e gere um token de API.
 3. Crie um projeto vazio no GitLab para armazenar o state remoto do Terraform.
 4. Configure no GitHub os secrets `AIVEN_API_TOKEN`, `AIVEN_PROJECT`, `TF_STATE_ADDRESS`, `TF_STATE_USERNAME`, `TF_STATE_PASSWORD`, `RENDER_DEPLOY_HOOK_URL` e `APP_HEALTHCHECK_URL`.
-5. Configure as variables PG_PLAN e SERVICE_NAME. Use PG_PLAN=free-1-1gb e SERVICE_NAME conforme o padrão equipe-<número>-pg exigido no enunciado.
+5. Configure as variables PG_PLAN e SERVICE_NAME. Use PG_PLAN=free-1-1gb e SERVICE_NAME=equipe-01-pg.
 6. Crie o Environment `production` e configure a aprovação manual exigida pelo enunciado. Em trabalho individual, combine previamente com o professor ou outro revisor autorizado quem fará essa aprovação.
 7. Execute o workflow **Terraform - Apply** e confira o serviço PostgreSQL na Aiven.
 8. Crie um Web Service no Render usando Docker e diretório raiz `app`.
