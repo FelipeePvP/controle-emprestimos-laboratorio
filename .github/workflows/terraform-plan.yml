@@ -9,7 +9,6 @@ on:
 env:
   TF_VAR_aiven_api_token: ${{ secrets.AIVEN_API_TOKEN }}
   TF_VAR_aiven_project: ${{ secrets.AIVEN_PROJECT }}
-  TF_VAR_cloud_name: ${{ vars.CLOUD_NAME }}
   TF_VAR_pg_plan: ${{ vars.PG_PLAN }}
   TF_VAR_service_name: ${{ vars.SERVICE_NAME }}
   TF_HTTP_ADDRESS: ${{ secrets.TF_STATE_ADDRESS }}
