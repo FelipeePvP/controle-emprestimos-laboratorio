@@ -15,3 +15,9 @@ output "app_db_uri" {
   value       = "postgres://${aiven_pg.db.service_username}:${aiven_pg.db.service_password}@${aiven_pg.db.service_host}:${aiven_pg.db.service_port}/${aiven_pg_database.app.database_name}?sslmode=require"
   sensitive   = true
 }
+
+output "pg_password" {
+  description = "Senha administrativa do serviço PostgreSQL"
+  value       = aiven_pg.db.service_password
+  sensitive   = true
+}
