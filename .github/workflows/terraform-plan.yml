@@ -2,6 +2,11 @@ name: Terraform - Plan (pull request)
 
 # Roda em todo pull request que mexe em terraform/. Nunca altera a infraestrutura.
 on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - "terraform/**"
   pull_request:
     paths:
       - "terraform/**"
