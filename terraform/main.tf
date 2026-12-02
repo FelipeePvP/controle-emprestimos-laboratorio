@@ -16,7 +16,6 @@ provider "aiven" {
 # Serviço PostgreSQL gerenciado (plano gratuito: veja o nome do plano no console da Aiven)
 resource "aiven_pg" "db" {
   project      = var.aiven_project
-  cloud_name   = var.cloud_name
   plan         = var.pg_plan
   service_name = var.service_name
 }
