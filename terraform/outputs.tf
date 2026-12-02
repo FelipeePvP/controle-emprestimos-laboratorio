@@ -21,3 +21,5 @@ output "pg_password" {
   value       = aiven_pg.db.service_password
   sensitive   = true
 }
+
+# Verificacao do pipeline de Terraform
